@@ -24,6 +24,30 @@
           "value": "通过科特韦格–德弗里斯解自身的导数刻画哈密顿重建的像，兼顾伴随坐标判别式两侧，并以动量映射的秩区分能级类型。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero discriminant is included on the real side. The polynomial remainder and canonical vector fields are defined there. Singular levels may contain full rank points as well as critical points, so the rank label belongs to the whole fiber.",
+        "correspondence": {
+          "conclusion": "A profile comes from a smooth sheared joint flow in the selected fiber and region exactly when its spatially reconstructed phase stays in that same fiber and region and the profile satisfies the evolution and stationary differential equations at every domain point.",
+          "correspondence": "The two canonical Hamiltonian time directions on pages sixteen and seventeen specialize to the Hamiltonian and the negative of the paper’s second integral. The shear on page thirty adds the negative half of the second quintic coefficient times the spatial direction to the new time direction. The frozen formulation uses this joint flow and an explicit inverse from spatial derivatives.",
+          "definitions": "Use the two dimensional companion Benenti system with unit multiplier. The potentials are the two remainder coefficients of the real monic quintic modulo the companion characteristic polynomial. The canonical vector fields use the two covector derivatives followed by the negative configuration derivatives.",
+          "hypotheses": "Keep five distinct real zeros for the original polynomial. Choose arbitrary real integral values and the rank label determined by the whole fiber. Use either discriminant region and a smooth real profile on a nonempty open time and space domain.",
+          "reviewer": "site-review-znDAYSVTqUGqTcYKmMJvoKt8opFIVWojIoIFKX8HKV4",
+          "scope": "The four fiber and region cases are quantified together at the level of local profiles. The paper suggests plotting representative profiles as an illustration. The differential formulation leaves maximal continuation, fiber topology, and rank classification by the integral values to their respective separate questions.",
+          "source_statement": "Problem Thirteen on page thirty-one contains two explicit questions about the Korteweg–de Vries profiles of regular and singular fibers. It asks about both the real and complex regions in each question. The preceding page fixes the reconstruction and evolution equation."
+        },
+        "dependencies": "The source specifies the canonical cotangent equations, the two commuting Hamiltonians, and the Korteweg–de Vries reconstruction. The target imports Mathlib for real polynomials, smoothness, partial derivatives, and surjectivity of the derivative of the momentum map.",
+        "domains": "The two cotangent coordinates and their two momenta are real in both regions. The space of profiles has real time and space coordinates. The domain is open and nonempty, and the two derivative equations and the range conditions apply pointwise throughout it.",
+        "evidence": {
+          "audit_sha256": "474b9f454eb15548dea24461794b6bc5786e06494d84361e7b83b33f6b325a06",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2ec29a58d60b6dffe777be4c0c8398f9ca2f5bfef1203ed6355278821aed3ffe"
+        },
+        "nonvacuity": "The distinct real root condition is attainable. A nonempty domain together with phase membership prevents an empty fiber or an empty intersection with the selected region from producing a profile. The formula characterizes all profiles even when a particular image is empty.",
+        "preparer": "site-publication-658ad5f37690f46b039b8cf2012247b7f3b3479b",
+        "reviewer": "site-review-znDAYSVTqUGqTcYKmMJvoKt8opFIVWojIoIFKX8HKV4",
+        "source_sha256": "a4ffae63d3c900e87956ed04f494f0d3cfe6712a67c37fd3a7a1f94675c732b2",
+        "target_digest": "57c0f6f5167e574447301c6fbfe3a9bd1a37c45cfa39cdb371e166e3d37dffa9"
+      },
       "source": {
         "authors": [
           "Alexey V. Bolsinov",
@@ -36,7 +60,7 @@
         "revision": "658ad5f37690f46b039b8cf2012247b7f3b3479b",
         "sha256": "a4ffae63d3c900e87956ed04f494f0d3cfe6712a67c37fd3a7a1f94675c732b2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "57c0f6f5167e574447301c6fbfe3a9bd1a37c45cfa39cdb371e166e3d37dffa9"
     }
   }

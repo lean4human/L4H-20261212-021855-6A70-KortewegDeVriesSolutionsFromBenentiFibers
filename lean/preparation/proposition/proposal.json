@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Consider the Benenti reduction with $N=2$, $n=1$ and $m(\\lambda)=1$. Let $c(\\lambda)=\\lambda^5+c_1\\lambda^4+c_2\\lambda^3+c_3\\lambda^2+c_4\\lambda+c_5$ have five distinct real roots.",
+      "id": "quintic",
+      "lean_fragment": "  ∀ c : Polynomial ℝ, c.Monic → c.natDegree = 5 →\n    (∃ roots : Fin 5 → ℝ, Function.Injective roots ∧ ∀ i, c.eval (roots i) = 0) →\n    let c1 := c.coeff 4\n    let c2 := c.coeff 3\n    let c3 := c.coeff 2\n    let c4 := c.coeff 1\n    let c5 := c.coeff 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In canonical coordinates $(w,z,p,q)$ on $T^*\\mathbb R^2$, define $g_1(w,z)$ and $g_2(w,z)$ by taking the remainder $g_1(w,z)\\lambda+g_2(w,z)$ of $c(\\lambda)$ modulo $\\lambda^2+w\\lambda+z$. The commuting Hamiltonians and the momentum map are\n$$H=pq+\\tfrac12 wq^2+g_1,\\qquad K=\\tfrac12p^2+wpq+\\tfrac12(w^2-z)q^2+g_2,\\qquad (H,-K).$$",
+      "id": "hamiltonians",
+      "lean_fragment": "    let phaseSpace := ℝ × ℝ × ℝ × ℝ\n    -- The remainder of c modulo X^2 + w*X + z is g1*X + g2.\n    let g1 := fun (w z : ℝ) =>\n      w^4 - 3*w^2*z + z^2 + c1*(-w^3 + 2*w*z) + c2*(w^2 - z) - c3*w + c4\n    let g2 := fun (w z : ℝ) =>\n      w^3*z - 2*w*z^2 + c1*(-w^2*z + z^2) + c2*w*z - c3*z + c5\n    let H : phaseSpace → ℝ := fun (w, z, p, q) => p*q + w*q^2/2 + g1 w z\n    let K : phaseSpace → ℝ := fun (w, z, p, q) =>\n      p^2/2 + w*p*q + (w^2-z)*q^2/2 + g2 w z\n    let momentum : phaseSpace → ℝ × ℝ := fun s => (H s, -K s)\n    let field : (phaseSpace → ℝ) → phaseSpace → phaseSpace := fun G (w, z, p, q) =>\n      (deriv (fun r : ℝ => G (w, z, r, q)) p,\n        deriv (fun r : ℝ => G (w, z, p, r)) q,\n        -deriv (fun r : ℝ => G (r, z, p, q)) w,\n        -deriv (fun r : ℝ => G (w, r, p, q)) z)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $K=F_\\infty=-f$ in the paper's notation, with $f$ denoting the second integral. For arbitrary real integral values $(h,f)$ use the common level $\\mathcal F_{h,f}=\\{(H,-K)=(h,f)\\}$. A nonempty level is regular if the differential of $(H,-K)$ has rank two at every point of that level, and singular if it contains a point of smaller rank.",
+      "id": "fiber-rank",
+      "lean_fragment": "    ∀ (h f : ℝ) (regular realRegion : Bool),\n      (regular = true ↔ ∀ s, momentum s = (h, f) →\n        Function.Surjective (fderiv ℝ momentum s)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The real region has $w^2-4z\\ge 0$, and the complex region has $w^2-4z<0$. Both regions lie in the real phase space.",
+      "id": "phase-regions",
+      "lean_fragment": "      let inRegion : phaseSpace → Prop := fun (w, z, _, _) =>\n        (0 ≤ w^2 - 4*z) ↔ realRegion = true",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Which solutions of $u_t=-\\tfrac12 u_{xxx}+\\tfrac32 u u_x$ are obtained from the joint Hamiltonian flows of $H$ and $K$ on regular fibers, and which are obtained on singular fibers? Determine the image in each case both in the real region and in the complex region. If $w(t,x)$ is the first configuration coordinate of a joint flow, with $x$ the time of $H$ and $t$ the time of $K$, use the reconstruction\n$$u(t,x)=2w(t,x-\\tfrac12 c_1 t)-c_1.$$\n\nGive necessary and sufficient conditions for a smooth real profile $u$ on any nonempty open domain in the $(t,x)$ plane to occur at the specified integral values and in the specified region. The Lean formulation asks for the following differential characterization. Compute",
+      "id": "joint-reconstruction",
+      "lean_fragment": "      ∀ (D : Set (ℝ × ℝ)), IsOpen D → D.Nonempty →\n        ∀ u : ℝ × ℝ → ℝ, ContDiffOn ℝ ⊤ u D →\n          let W := fun y => (u y + c1)/2\n          let Z := fun y => (3*(W y)^2 - 2*c1*W y + c2 - dx (dx W) y)/2\n          let fromJet : ℝ × ℝ → phaseSpace := fun y =>\n            (W y, Z y, dx Z y - W y*dx W y, dx W y)\n          (∃ phase : ℝ × ℝ → phaseSpace, ContDiffOn ℝ ⊤ phase D ∧\n            ∀ y ∈ D, momentum (phase y) = (h, f) ∧ inRegion (phase y) ∧\n              HasDerivAt (fun x => phase (y.1, x)) (field H (phase y)) y.2 ∧\n              HasDerivAt (fun t => phase (t, y.2))\n                (field K (phase y) - (c1/2) • field H (phase y)) y.1 ∧\n              u y = 2*(phase y).1 - c1) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$W=\\tfrac12(u+c_1),\\qquad Z=\\tfrac12(3W^2-2c_1W+c_2-W_{xx}),\\qquad s_u=(W,Z,Z_x-WW_x,W_x).$$",
+      "id": "phase-recovery",
+      "lean_fragment": "          let W := fun y => (u y + c1)/2\n          let Z := fun y => (3*(W y)^2 - 2*c1*W y + c2 - dx (dx W) y)/2\n          let fromJet : ℝ × ℝ → phaseSpace := fun y =>\n            (W y, Z y, dx Z y - W y*dx W y, dx W y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Then the reconstructed profiles are exactly the smooth Korteweg–de Vries solutions satisfying\n$$Z_{xx}=\\tfrac12 W_x^2-W^3+4WZ+c_1W^2-2c_1Z-c_2W+c_3$$\nfor which $s_u$ stays on $\\mathcal F_{h,f}$ in the specified region throughout the domain. In the sheared time coordinates, the corresponding phase map satisfies $\\partial_x s_u=X_H(s_u)$ and $\\partial_t s_u=X_K(s_u)-\\tfrac12 c_1 X_H(s_u)$, where $X_G$ denotes the canonical Hamiltonian vector field of $G$.",
+      "id": "image-characterization",
+      "lean_fragment": "          (∃ phase : ℝ × ℝ → phaseSpace, ContDiffOn ℝ ⊤ phase D ∧\n            ∀ y ∈ D, momentum (phase y) = (h, f) ∧ inRegion (phase y) ∧\n              HasDerivAt (fun x => phase (y.1, x)) (field H (phase y)) y.2 ∧\n              HasDerivAt (fun t => phase (t, y.2))\n                (field K (phase y) - (c1/2) • field H (phase y)) y.1 ∧\n              u y = 2*(phase y).1 - c1) ↔\n          (∀ y ∈ D, momentum (fromJet y) = (h, f) ∧ inRegion (fromJet y) ∧\n            dt u y = -(dx (dx (dx u)) y)/2 + (3/2)*u y*dx u y ∧\n            dx (dx Z) y = (dx W y)^2/2 - (W y)^3 + 4*W y*Z y +\n              c1*(W y)^2 - 2*c1*Z y - c2*W y + c3)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-658ad5f37690f46b039b8cf2012247b7f3b3479b",
+  "reading": {
+    "en": {
+      "contribution": "The formulation specifies a necessary and sufficient differential criterion at fixed values of both integrals. Spatial derivatives recover the real phase point, and the criterion combines the evolution equation, a stationary identity, and membership in the prescribed fiber and region.",
+      "credit": "Alexey V. Bolsinov, Andrey Yu. Konyaev and Vladimir S. Matveev posed Problem Thirteen and supplied the joint flow reconstruction in their 2026 preprint. The derivative criterion is the formulation adopted for this Lean target. The special soliton examples and the recalled spectral band result provide related background.",
+      "motivation": "The finite dimensional Benenti system generates Korteweg–de Vries profiles through two commuting Hamiltonian flows. The question asks which profiles arise from regular and singular fibers in each region of the companion discriminant.",
+      "statement": "Which solutions of $u_t=-\\tfrac12 u_{xxx}+\\tfrac32 u u_x$ are obtained from the joint Hamiltonian flows of $H$ and $K$ on regular fibers, and which are obtained on singular fibers? Determine the image in each case both in the real region and in the complex region. If $w(t,x)$ is the first configuration coordinate of a joint flow, with $x$ the time of $H$ and $t$ the time of $K$, use the reconstruction\n$$u(t,x)=2w(t,x-\\tfrac12 c_1 t)-c_1.$$\n\nGive necessary and sufficient conditions for a smooth real profile $u$ on any nonempty open domain in the $(t,x)$ plane to occur at the specified integral values and in the specified region. The Lean formulation asks for the following differential characterization. Compute\n$$W=\\tfrac12(u+c_1),\\qquad Z=\\tfrac12(3W^2-2c_1W+c_2-W_{xx}),\\qquad s_u=(W,Z,Z_x-WW_x,W_x).$$\nThen the reconstructed profiles are exactly the smooth Korteweg–de Vries solutions satisfying\n$$Z_{xx}=\\tfrac12 W_x^2-W^3+4WZ+c_1W^2-2c_1Z-c_2W+c_3$$\nfor which $s_u$ stays on $\\mathcal F_{h,f}$ in the specified region throughout the domain. In the sheared time coordinates, the corresponding phase map satisfies $\\partial_x s_u=X_H(s_u)$ and $\\partial_t s_u=X_K(s_u)-\\tfrac12 c_1 X_H(s_u)$, where $X_G$ denotes the canonical Hamiltonian vector field of $G$.",
+      "title": "Korteweg–de Vries solutions from regular and singular Benenti fibers"
+    },
+    "zh": {
+      "contribution": "此题面在两个积分值固定时提出充要微分判据。由解的空间导数恢复实相点，再同时要求演化方程、驻定微分恒等式以及指定纤维和区域的成员条件。",
+      "credit": "阿列克谢·博尔西诺夫、安德烈·科尼亚耶夫和弗拉基米尔·马特维耶夫在二〇二六年预印本中提出第十三题，并给出联合流的重建公式。微分判据是本 Lean 目标采用的表述。论文中的特定孤子例子和回顾的谱带定理属于相关背景。",
+      "motivation": "有限维贝内蒂系统的两个对易哈密顿流可以重建科特韦格–德弗里斯解。原题询问在伴随矩阵判别式所划分的两个区域内，正则纤维和奇异纤维分别产生哪些解。",
+      "statement": "对于方程 $u_t=-\\tfrac12 u_{xxx}+\\tfrac32 u u_x$，哪些解来自 $H$ 与 $K$ 在正则纤维上的联合哈密顿流，哪些来自奇异纤维上的联合流？对实区与复区分别确定这两类重建像。若 $w(t,x)$ 是联合流的第一个构型坐标，且 $x$、$t$ 分别是 $H$、$K$ 的流时间，按下式重建\n$$u(t,x)=2w(t,x-\\tfrac12 c_1 t)-c_1.$$\n\n对 $(t,x)$ 平面任意非空开域上的光滑实值函数 $u$，给出它在指定积分值及指定区域内由联合流产生的充要条件。Lean 目标采用如下微分刻画。令\n$$W=\\tfrac12(u+c_1),\\qquad Z=\\tfrac12(3W^2-2c_1W+c_2-W_{xx}),\\qquad s_u=(W,Z,Z_x-WW_x,W_x).$$\n重建所得恰为满足\n$$Z_{xx}=\\tfrac12 W_x^2-W^3+4WZ+c_1W^2-2c_1Z-c_2W+c_3$$\n的光滑科特韦格–德弗里斯解，且 $s_u$ 在整个定义域上均属于 $\\mathcal F_{h,f}$ 并位于指定区域。在剪切后的时间坐标下，对应相映射满足 $\\partial_x s_u=X_H(s_u)$ 与 $\\partial_t s_u=X_K(s_u)-\\tfrac12 c_1 X_H(s_u)$，其中 $X_G$ 是 $G$ 的正则哈密顿向量场。",
+      "title": "正则与奇异贝内蒂纤维产生的科特韦格–德弗里斯解"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-021855-6A70-KortewegDeVriesSolutionsFromBenentiFibers",
+  "review_scope": {
+    "boundary_cases": "Zero discriminant is included on the real side. The polynomial remainder and canonical vector fields are defined there. Singular levels may contain full rank points as well as critical points, so the rank label belongs to the whole fiber.",
+    "correspondence": {
+      "conclusion": "A profile comes from a smooth sheared joint flow in the selected fiber and region exactly when its spatially reconstructed phase stays in that same fiber and region and the profile satisfies the evolution and stationary differential equations at every domain point.",
+      "correspondence": "The two canonical Hamiltonian time directions on pages sixteen and seventeen specialize to the Hamiltonian and the negative of the paper’s second integral. The shear on page thirty adds the negative half of the second quintic coefficient times the spatial direction to the new time direction. The frozen formulation uses this joint flow and an explicit inverse from spatial derivatives.",
+      "definitions": "Use the two dimensional companion Benenti system with unit multiplier. The potentials are the two remainder coefficients of the real monic quintic modulo the companion characteristic polynomial. The canonical vector fields use the two covector derivatives followed by the negative configuration derivatives.",
+      "hypotheses": "Keep five distinct real zeros for the original polynomial. Choose arbitrary real integral values and the rank label determined by the whole fiber. Use either discriminant region and a smooth real profile on a nonempty open time and space domain.",
+      "reviewer": "site-review-znDAYSVTqUGqTcYKmMJvoKt8opFIVWojIoIFKX8HKV4",
+      "scope": "The four fiber and region cases are quantified together at the level of local profiles. The paper suggests plotting representative profiles as an illustration. The differential formulation leaves maximal continuation, fiber topology, and rank classification by the integral values to their respective separate questions.",
+      "source_statement": "Problem Thirteen on page thirty-one contains two explicit questions about the Korteweg–de Vries profiles of regular and singular fibers. It asks about both the real and complex regions in each question. The preceding page fixes the reconstruction and evolution equation."
+    },
+    "dependencies": "The source specifies the canonical cotangent equations, the two commuting Hamiltonians, and the Korteweg–de Vries reconstruction. The target imports Mathlib for real polynomials, smoothness, partial derivatives, and surjectivity of the derivative of the momentum map.",
+    "domains": "The two cotangent coordinates and their two momenta are real in both regions. The space of profiles has real time and space coordinates. The domain is open and nonempty, and the two derivative equations and the range conditions apply pointwise throughout it.",
+    "nonvacuity": "The distinct real root condition is attainable. A nonempty domain together with phase membership prevents an empty fiber or an empty intersection with the selected region from producing a profile. The formula characterizes all profiles even when a particular image is empty.",
+    "preparer": "site-publication-658ad5f37690f46b039b8cf2012247b7f3b3479b",
+    "reviewer": "site-review-znDAYSVTqUGqTcYKmMJvoKt8opFIVWojIoIFKX8HKV4",
+    "source_sha256": "a4ffae63d3c900e87956ed04f494f0d3cfe6712a67c37fd3a7a1f94675c732b2",
+    "target_digest": "57c0f6f5167e574447301c6fbfe3a9bd1a37c45cfa39cdb371e166e3d37dffa9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexey V. Bolsinov",
+      "Andrey Yu. Konyaev",
+      "Vladimir S. Matveev"
+    ],
+    "locator": "Version one, Section Four, subsection Two, Problem Thirteen on page thirty-one. The reconstruction is on the preceding page.",
+    "path": "README.md",
+    "prior_credit": "Bolsinov, Konyaev and Matveev pose Problem Thirteen and give the reconstruction immediately before it. Their Section Three illustrates special soliton fibers, and Section Five, subsection Four, recalls the spectral band description for reductions with real spectral roots. The explicit differential criterion is the formalization used for this request.",
+    "revision": "658ad5f37690f46b039b8cf2012247b7f3b3479b",
+    "sha256": "a4ffae63d3c900e87956ed04f494f0d3cfe6712a67c37fd3a7a1f94675c732b2"
+  },
+  "source_digest": "a4ffae63d3c900e87956ed04f494f0d3cfe6712a67c37fd3a7a1f94675c732b2",
+  "sources": {
+    "README.md": {
+      "sha256": "a4ffae63d3c900e87956ed04f494f0d3cfe6712a67c37fd3a7a1f94675c732b2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ c : Polynomial ℝ, c.Monic → c.natDegree = 5 →\n    (∃ roots : Fin 5 → ℝ, Function.Injective roots ∧ ∀ i, c.eval (roots i) = 0) →\n    let c1 := c.coeff 4\n    let c2 := c.coeff 3\n    let c3 := c.coeff 2\n    let c4 := c.coeff 1\n    let c5 := c.coeff 0\n    let phaseSpace := ℝ × ℝ × ℝ × ℝ\n    -- The remainder of c modulo X^2 + w*X + z is g1*X + g2.\n    let g1 := fun (w z : ℝ) =>\n      w^4 - 3*w^2*z + z^2 + c1*(-w^3 + 2*w*z) + c2*(w^2 - z) - c3*w + c4\n    let g2 := fun (w z : ℝ) =>\n      w^3*z - 2*w*z^2 + c1*(-w^2*z + z^2) + c2*w*z - c3*z + c5\n    let H : phaseSpace → ℝ := fun (w, z, p, q) => p*q + w*q^2/2 + g1 w z\n    let K : phaseSpace → ℝ := fun (w, z, p, q) =>\n      p^2/2 + w*p*q + (w^2-z)*q^2/2 + g2 w z\n    let momentum : phaseSpace → ℝ × ℝ := fun s => (H s, -K s)\n    let field : (phaseSpace → ℝ) → phaseSpace → phaseSpace := fun G (w, z, p, q) =>\n      (deriv (fun r : ℝ => G (w, z, r, q)) p,\n        deriv (fun r : ℝ => G (w, z, p, r)) q,\n        -deriv (fun r : ℝ => G (r, z, p, q)) w,\n        -deriv (fun r : ℝ => G (w, r, p, q)) z)\n    let dx := fun (v : ℝ × ℝ → ℝ) (y : ℝ × ℝ) => deriv (fun x => v (y.1, x)) y.2\n    let dt := fun (v : ℝ × ℝ → ℝ) (y : ℝ × ℝ) => deriv (fun t => v (t, y.2)) y.1\n    ∀ (h f : ℝ) (regular realRegion : Bool),\n      (regular = true ↔ ∀ s, momentum s = (h, f) →\n        Function.Surjective (fderiv ℝ momentum s)) →\n      let inRegion : phaseSpace → Prop := fun (w, z, _, _) =>\n        (0 ≤ w^2 - 4*z) ↔ realRegion = true\n      ∀ (D : Set (ℝ × ℝ)), IsOpen D → D.Nonempty →\n        ∀ u : ℝ × ℝ → ℝ, ContDiffOn ℝ ⊤ u D →\n          let W := fun y => (u y + c1)/2\n          let Z := fun y => (3*(W y)^2 - 2*c1*W y + c2 - dx (dx W) y)/2\n          let fromJet : ℝ × ℝ → phaseSpace := fun y =>\n            (W y, Z y, dx Z y - W y*dx W y, dx W y)\n          (∃ phase : ℝ × ℝ → phaseSpace, ContDiffOn ℝ ⊤ phase D ∧\n            ∀ y ∈ D, momentum (phase y) = (h, f) ∧ inRegion (phase y) ∧\n              HasDerivAt (fun x => phase (y.1, x)) (field H (phase y)) y.2 ∧\n              HasDerivAt (fun t => phase (t, y.2))\n                (field K (phase y) - (c1/2) • field H (phase y)) y.1 ∧\n              u y = 2*(phase y).1 - c1) ↔\n          (∀ y ∈ D, momentum (fromJet y) = (h, f) ∧ inRegion (fromJet y) ∧\n            dt u y = -(dx (dx (dx u)) y)/2 + (3/2)*u y*dx u y ∧\n            dx (dx Z) y = (dx W y)^2/2 - (W y)^3 + 4*W y*Z y +\n              c1*(W y)^2 - 2*c1*Z y - c2*W y + c3)\n",
+    "state": "preparing",
+    "target_digest": "57c0f6f5167e574447301c6fbfe3a9bd1a37c45cfa39cdb371e166e3d37dffa9"
+  },
+  "target_id": "proposition"
+}
