@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-021855-6A70-KortewegDeVriesSolutionsFromBenentiFibers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Which solutions of $u_t=-\\tfrac12 u_{xxx}+\\tfrac32 u u_x$ are obtained from the joint Hamiltonian flows of $H$ and $K$ on regular fibers, and which are obtained on singular fibers? Determine the image in each case both in the real region and in the complex region. If $w(t,x)$ is the first configuration coordinate of a joint flow, with $x$ the time of $H$ and $t$ the time of $K$, use the reconstruction\n$$u(t,x)=2w(t,x-\\tfrac12 c_1 t)-c_1.$$\n\nGive necessary and sufficient conditions for a smooth real profile $u$ on any nonempty open domain in the $(t,x)$ plane to occur at the specified integral values and in the specified region. The Lean formulation asks for the following differential characterization. Compute\n$$W=\\tfrac12(u+c_1),\\qquad Z=\\tfrac12(3W^2-2c_1W+c_2-W_{xx}),\\qquad s_u=(W,Z,Z_x-WW_x,W_x).$$\nThen the reconstructed profiles are exactly the smooth Korteweg–de Vries solutions satisfying\n$$Z_{xx}=\\tfrac12 W_x^2-W^3+4WZ+c_1W^2-2c_1Z-c_2W+c_3$$\nfor which $s_u$ stays on $\\mathcal F_{h,f}$ in the specified region throughout the domain. In the sheared time coordinates, the corresponding phase map satisfies $\\partial_x s_u=X_H(s_u)$ and $\\partial_t s_u=X_K(s_u)-\\tfrac12 c_1 X_H(s_u)$, where $X_G$ denotes the canonical Hamiltonian vector field of $G$.",
+          "title": "Korteweg–de Vries solutions from regular and singular Benenti fibers",
+          "value": "Identifies the image of the Hamiltonian reconstruction through derivatives of the Korteweg–de Vries profile itself. It applies on both sides of the companion discriminant and distinguishes the level types by the rank of the momentum map."
+        },
+        "zh": {
+          "statement": "对于方程 $u_t=-\\tfrac12 u_{xxx}+\\tfrac32 u u_x$，哪些解来自 $H$ 与 $K$ 在正则纤维上的联合哈密顿流，哪些来自奇异纤维上的联合流？对实区与复区分别确定这两类重建像。若 $w(t,x)$ 是联合流的第一个构型坐标，且 $x$、$t$ 分别是 $H$、$K$ 的流时间，按下式重建\n$$u(t,x)=2w(t,x-\\tfrac12 c_1 t)-c_1.$$\n\n对 $(t,x)$ 平面任意非空开域上的光滑实值函数 $u$，给出它在指定积分值及指定区域内由联合流产生的充要条件。Lean 目标采用如下微分刻画。令\n$$W=\\tfrac12(u+c_1),\\qquad Z=\\tfrac12(3W^2-2c_1W+c_2-W_{xx}),\\qquad s_u=(W,Z,Z_x-WW_x,W_x).$$\n重建所得恰为满足\n$$Z_{xx}=\\tfrac12 W_x^2-W^3+4WZ+c_1W^2-2c_1Z-c_2W+c_3$$\n的光滑科特韦格–德弗里斯解，且 $s_u$ 在整个定义域上均属于 $\\mathcal F_{h,f}$ 并位于指定区域。在剪切后的时间坐标下，对应相映射满足 $\\partial_x s_u=X_H(s_u)$ 与 $\\partial_t s_u=X_K(s_u)-\\tfrac12 c_1 X_H(s_u)$，其中 $X_G$ 是 $G$ 的正则哈密顿向量场。",
+          "title": "正则与奇异贝内蒂纤维产生的科特韦格–德弗里斯解",
+          "value": "通过科特韦格–德弗里斯解自身的导数刻画哈密顿重建的像，兼顾伴随坐标判别式两侧，并以动量映射的秩区分能级类型。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alexey V. Bolsinov",
+          "Andrey Yu. Konyaev",
+          "Vladimir S. Matveev"
+        ],
+        "locator": "Version one, Section Four, subsection Two, Problem Thirteen on page thirty-one. The reconstruction is on the preceding page.",
+        "path": "README.md",
+        "prior_credit": "Bolsinov, Konyaev and Matveev pose Problem Thirteen and give the reconstruction immediately before it. Their Section Three illustrates special soliton fibers, and Section Five, subsection Four, recalls the spectral band description for reductions with real spectral roots. The explicit differential criterion is the formalization used for this request.",
+        "revision": "658ad5f37690f46b039b8cf2012247b7f3b3479b",
+        "sha256": "a4ffae63d3c900e87956ed04f494f0d3cfe6712a67c37fd3a7a1f94675c732b2"
+      },
+      "state": "preparing",
+      "target_digest": "57c0f6f5167e574447301c6fbfe3a9bd1a37c45cfa39cdb371e166e3d37dffa9"
+    }
+  }
 }
