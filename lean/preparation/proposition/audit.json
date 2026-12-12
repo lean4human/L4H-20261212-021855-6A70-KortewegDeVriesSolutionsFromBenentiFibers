@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The distinctness requirement applies to the original quintic. The level modified separation polynomial can have repeated roots.",
+      "clause": "quintic",
+      "conclusion": "The coefficients from degrees four through zero supply the five coefficients in descending powers of the monic polynomial.",
+      "definitions": "The dimension and unit multiplier are specialized in the four real phase variables and the polynomial potentials.",
+      "dependencies": "The degree and evaluation predicates come from the real polynomial definitions in Mathlib.",
+      "hypotheses": "Monicity, natural degree five, and an injective family of five real zeros give the stated distinct real roots.",
+      "nonvacuity": "A product with five distinct real linear factors supplies examples of this quantified class.",
+      "quantifiers": "The proposition ranges over all real polynomials before any choice of levels, domain, region, or profile.",
+      "scope_and_credit": "The reduction and root assumption come from the paper’s Fourth Section, subsection Two, on page twenty-eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The remainder formulas and Hamiltonians are polynomial and remain defined when the separation roots coincide.",
+      "clause": "hamiltonians",
+      "conclusion": "The quadratic parts match the paper’s two energies after reversing the sign of the second integral to generate its time flow.",
+      "definitions": "Reducing powers of the variable by the companion quadratic gives the displayed linear and constant remainder coefficients.",
+      "dependencies": "The canonical derivative convention differentiates first in the momenta, then in the positions with a negative sign.",
+      "hypotheses": "The covectors are paired in order with the two companion configuration coordinates in the real cotangent space.",
+      "nonvacuity": "The real cotangent coordinates define a phase space independently of whether a particular level is inhabited.",
+      "quantifiers": "The definitions apply to every real quadruple once the original quintic has been chosen.",
+      "scope_and_credit": "Pages twenty-seven and twenty-eight specify the energies and potential. Pages sixteen and seventeen identify the second flow with the paper’s Hamiltonian at infinity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singular fiber can include points of full rank, since the rank defect may occur at another point of the same fiber.",
+      "clause": "fiber-rank",
+      "conclusion": "Every phase map and every recovered phase remains at the same two integral values throughout the domain.",
+      "definitions": "The momentum map takes the first Hamiltonian and the negative of the second. Surjectivity to a real plane expresses rank two.",
+      "dependencies": "The derivative is taken of the full momentum map on the ambient phase space before restricting to its level.",
+      "hypotheses": "The regular Boolean must agree with the full fiber condition. On a nonempty fiber its false value means some point has smaller rank.",
+      "nonvacuity": "At an empty level the universal regularity test is vacuous, but both image predicates require a phase point on a nonempty domain.",
+      "quantifiers": "Both real integral values are arbitrary. Rank is tested at every phase point whose two momentum values equal that pair.",
+      "scope_and_credit": "Page thirty discusses common levels and critical points of the momentum map. Page thirty-one names the two classes of fibers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero discriminant belongs to the real region, and the canonical polynomial expressions have no discriminant denominators.",
+      "clause": "phase-regions",
+      "conclusion": "The selected inequality applies at every phase value in the domain on both sides of the characterization.",
+      "definitions": "The discriminant is that of the degree two characteristic polynomial of the real companion operator.",
+      "dependencies": "The discriminant uses only the first two coordinates, as it is a condition on the separation eigenvalues.",
+      "hypotheses": "For the real choice the discriminant is nonnegative. For the complex choice it is strictly negative by the order on the real numbers.",
+      "nonvacuity": "Both discriminant signs occur for real configuration coordinates. Whether a chosen fiber meets a particular region depends on the level.",
+      "quantifiers": "The region can be chosen separately for each integral pair and each allowed regularity label.",
+      "scope_and_credit": "The region boundary and the conjugate nonreal pair are described on pages twenty-eight and thirty, respectively.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The shear is an invertible linear coordinate change on the plane and preserves openness without division by the companion discriminant.",
+      "clause": "joint-reconstruction",
+      "conclusion": "The joint flow side imposes both Hamiltonian partial derivatives and recovers the value of the profile from the first phase coordinate.",
+      "definitions": "The space time directions hold time and space fixed in turn. The new time field subtracts half the second quintic coefficient times the spatial field.",
+      "dependencies": "The shear rule is the chain rule applied to the shift of the first Hamiltonian time on page thirty.",
+      "hypotheses": "The witness is a smooth real phase map with the prescribed integrals and region at every point of the domain.",
+      "nonvacuity": "The open nonempty domain gives an actual reconstruction condition at one or more points, with no global completeness assumption.",
+      "quantifiers": "The claim covers every smooth real profile on each nonempty open subset of the time and space plane.",
+      "scope_and_credit": "The joint equations are from Step Five on page seventeen, and Problem Thirteen asks for their image after the stated reconstruction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The tuple uses derivatives and division by two only, so it also gives a value on the zero discriminant boundary.",
+      "clause": "phase-recovery",
+      "conclusion": "The tuple lists both configuration values, then the first covector as the spatial derivative of the second configuration minus the product term, then the second covector as the spatial derivative of the first.",
+      "definitions": "The first configuration value inverts the affine reconstruction. The second comes from the second spatial derivative of the first.",
+      "dependencies": "The spatial Hamilton equations give the second covector from the first configuration derivative and determine the first covector from the second configuration derivative.",
+      "hypotheses": "Smoothness on the open domain makes the spatial derivatives in the recovery formula available at every domain point.",
+      "nonvacuity": "The formula constructs a phase candidate from the given profile. Membership and differential identities are checked separately in the criterion.",
+      "quantifiers": "The recovered tuple is assigned at each point of the chosen domain for every smooth profile.",
+      "scope_and_credit": "This inverse from derivatives is part of the frozen formulation of Problem Thirteen using the Hamiltonians on pages twenty-seven and twenty-eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The stationary differential identity is polynomial in the recovered variables and their derivatives, so the criterion applies at coinciding separation roots.",
+      "clause": "image-characterization",
+      "conclusion": "The biconditional requires necessity from a joint flow and sufficiency by constructing a smooth phase map with the spatial and sheared time equations.",
+      "definitions": "The evolution equation uses the third spatial derivative of the profile. The stationary condition uses the second spatial derivative of the recovered second configuration.",
+      "dependencies": "The stationary equation agrees with the spatial Hamilton equations. The reverse implication requires the evolution equation and the stationary identity to recover the full sheared temporal system.",
+      "hypotheses": "Both sides keep the prescribed integral values and region. The recovery side also imposes both differential identities.",
+      "nonvacuity": "Common level and region conditions rule out profiles from empty chosen subsets. No existence claim is imposed for every integral pair.",
+      "quantifiers": "For each allowed fiber label, region, domain and smooth real profile, the same equivalence is asserted pointwise on the domain.",
+      "scope_and_credit": "Page thirty gives the evolution equation and forward reconstruction. The explicit stationary criterion and sufficiency are the proposed characterization of the external authors’ Problem Thirteen.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2ec29a58d60b6dffe777be4c0c8398f9ca2f5bfef1203ed6355278821aed3ffe",
+  "repository": "lean4human/L4H-20261212-021855-6A70-KortewegDeVriesSolutionsFromBenentiFibers",
+  "reviewer_operation": "site-review-znDAYSVTqUGqTcYKmMJvoKt8opFIVWojIoIFKX8HKV4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page thirty-one asks for the reconstruction image on each of regular and singular fibers and explicitly includes both discriminant regions in both questions. The target gives a uniform biconditional at every admissibly labeled integral pair. It uses the original real quintic, the same two Hamiltonian times and shear, includes the zero discriminant as in the preceding setup, and states a local differential criterion for precisely the profiles on each selected fiber and region. The following recommendation to plot representative profiles is illustrative.",
+  "source_digest": "a4ffae63d3c900e87956ed04f494f0d3cfe6712a67c37fd3a7a1f94675c732b2",
+  "target_id": "proposition"
+}
